@@ -5,3 +5,4 @@ discord==2.3.2
 mcp==1.30.0
 flask_apscheduler==1.13.1
 httpx==0.29.0
+waitress==3.0.2
