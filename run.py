@@ -23,7 +23,7 @@ scheduler.add_job(
         func=send_report,
         trigger='cron',
         hour='9,20',
-        minute=34,
+        minute=0,
         timezone='Europe/Kyiv'
     )
 
