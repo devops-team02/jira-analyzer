@@ -4,6 +4,7 @@ from webhook import send_webhook_message
 from generate_feedback import generate_feedback
 from pull_board import pull_jira_board
 import os
+import sys
 import asyncio
 
 
@@ -31,7 +32,10 @@ def create_app():
    return app
 
 if __name__ == "__main__":
-    from waitress import serve
-    scheduler.init_app(app)
-    scheduler.start()
-    serve(app, host="0.0.0.0", port=5000)
+    if "--once" in sys.argv:
+        send_report()
+    else:
+        from waitress import serve
+        scheduler.init_app(app)
+        scheduler.start()
+        serve(app, host="0.0.0.0", port=5000)
