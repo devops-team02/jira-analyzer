@@ -12,7 +12,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - env:
+
+      - name: Run review script
+        env:
           API_KEY: ${{ secrets.API_KEY }}
           JIRA_URL: ${{ secrets.JIRA_URL }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
