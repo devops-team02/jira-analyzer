@@ -19,25 +19,10 @@ server_params = StdioServerParameters(
 )
 
 
-async def pull_jira_board(board_name: str):
+async def pull_jira_board(board_id: int):
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
-
-            # 1. Отримуємо список усіх доступних дощок без фільтра за назвою
-            boards_res = await session.call_tool(
-                "jira_get_agile_boards",
-                arguments={"limit": 2}
-            )
-            boards_raw = boards_res.content[0].text
-            boards_data = json.loads(boards_raw)
-            boards_list = boards_data if isinstance(boards_data, list) else boards_data.get("values", [])
-
-
-            matched = [b for b in boards_list if board_name.lower() in b.get("name", "").lower()]
-            if not matched:
-                return
-            board_id = matched[0]["id"]
 
             sprints_res = await session.call_tool(
                 "jira_get_sprints_from_board",
