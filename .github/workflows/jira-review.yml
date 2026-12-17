@@ -2,9 +2,6 @@ name: Jira AI Review
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 9,19 * * *'
-      timezone: 'Europe/Kyiv'
 
 jobs:
   review:
