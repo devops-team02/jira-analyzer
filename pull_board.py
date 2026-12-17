@@ -19,7 +19,7 @@ server_params = StdioServerParameters(
 )
 
 
-async def pull_jira_board(board_id: int):
+async def pull_jira_board(board_id: str):
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -31,6 +31,8 @@ async def pull_jira_board(board_id: int):
                     "state": "active"
                 }
             )
+            if sprints_res.isError:
+                raise RuntimeError(f"jira_get_sprints_from_board failed: {sprints_res.content[0].text}")
             sprints_data = json.loads(sprints_res.content[0].text)
             sprints_list = sprints_data if isinstance(sprints_data, list) else sprints_data.get("values", [])
 
@@ -40,11 +42,13 @@ async def pull_jira_board(board_id: int):
             issues_res = await session.call_tool(
                 "jira_get_sprint_issues",
                 arguments={
-                    "sprint_id": sprint_id,
+                    "sprint_id": str(sprint_id),
                     "fields": "summary,status,assignee,priority,issuetype,customfield_10045,customfield_10016",
                     "limit": 50
                 }
             )
+            if issues_res.isError:
+                raise RuntimeError(f"jira_get_sprint_issues failed: {issues_res.content[0].text}")
             return issues_res.content[0].text
 
 
