@@ -14,7 +14,7 @@ scheduler = APScheduler()
 
 def send_report():
     with app.app_context():
-        board = asyncio.run(pull_jira_board("SC board"))
+        board = asyncio.run(pull_jira_board(os.environ["JIRA_BOARD_ID"].strip()))
         feedback = generate_feedback(board)
         send_webhook_message(str(feedback), os.getenv('WEBHOOK_URL'))
         print("triggered report task")

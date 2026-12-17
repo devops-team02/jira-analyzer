@@ -20,4 +20,5 @@ jobs:
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          JIRA_BOARD_ID: ${{ vars.JIRA_BOARD_ID }}
         run: python run.py --once
